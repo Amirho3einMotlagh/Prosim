@@ -1,0 +1,5 @@
+[
+ {"id":"EXT-01","source":"S02 HI combined worked example, Eq 1.C.12","input":{"h0":380,"b":0.06,"a":0.0018,"qMax":300,"s":265,"k":0.000775},"expectedQ":200,"expectedH":296,"tolQ":0.1,"tolH":0.2},
+ {"id":"EXT-02","source":"S02 HI combined worked example, changed tank level","input":{"h0":380,"b":0.06,"a":0.0018,"qMax":300,"s":275,"k":0.000775},"expectedQ":190.6,"expectedH":null,"tolQ":0.1,"tolH":null},
+ {"id":"EXT-03","source":"S05 Hydraulics and Water Resources, Examples 7.1–7.3; rounded published coefficients","input":{"h0":82.5,"a":0.201,"qMax":17.49,"s":30,"k":0.16,"unit":"cfs"},"expectedQ":12.051,"expectedH":53.285,"tolQ":0.02,"tolH":0.08}
+]

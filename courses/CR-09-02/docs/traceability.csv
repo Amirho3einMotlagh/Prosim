@@ -1,0 +1,16 @@
+claim_id,location,claim,source_ids,evidence_status
+C01,Ch1;Ch4,Pump and passive system intersection determines modeled operating point,S01;S02;S06,Verified public text
+C02,Ch2,Head energy per unit weight and differential head components,S01;S05,Verified public text
+C03,Ch2,Pump curve includes shutoff and vendor performance data,S03;S06;S09,Public excerpts reviewed
+C04,Ch2;Ch7,BEP requires efficiency data; operating regions are equipment dependent,S03;S07;S09,Scope and excerpts; no numeric limit
+C05,Ch2;Ch5,Hydraulic and shaft power relationship; density scaling,S04;S09,Public excerpt reviewed
+C06,Ch3,Energy equation and Darcy-Weisbach plus local losses,S01;S05,Verified public text
+C07,Ch3,Fixed coefficients yield quadratic system resistance; not general laminar behavior,S01;S05,Verified public text
+C08,Ch4;Ch5,Changing elevation and resistance shifts intersection,S02,Verified public text
+C09,Ch4;Ch5,Affinity relationships and similarity conditions,S04;S11,Public excerpts reviewed
+C10,Ch6,Equal-duty throttling vs speed; no electrical saving claim,S02;S04;S08;S09,Public text and excerpts
+C11,Ch6,Flow and head changes are troubleshooting clues not diagnoses,S02;S09,Inference constrained by model; review requested
+C12,All,42 m shutoff; 1450 rpm; 100 m3/h domain; 0.003 coefficient; default controls,A01,Synthetic assumption
+C13,Ch3;Ch4;Ch6;Ch7,Worked calculations and target outcomes,A01;S01;S02,Executed SI model and independent formula checks
+C14,Ch5,No root and endpoint flags do not establish real safety,A01;S07,Model boundary and scope only
+C15,References,ISO/API are context only not a compliance claim,S12;S13,Public scope/catalog

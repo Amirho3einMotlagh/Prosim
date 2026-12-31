@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+from pathlib import Path
+import json
+r=Path(__file__).resolve().parents[1]; rows=[]
+def check(name,condition):
+ rows.append({'test':name,'pass':bool(condition)})
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='/usr/bin/chromium',args=['--no-sandbox'])
+ for w,h,name in [(1440,1050,'desktop'),(390,844,'mobile'),(820,1180,'tablet')]:
+  page=browser.new_page(viewport={'width':w,'height':h},reduced_motion='reduce');errors=[];page.on('pageerror',lambda e:errors.append(str(e)));page.set_content((r/'preview/CR-09-02.html').read_text());page.wait_for_selector('#metrics .metric');check(name+' initial flow',page.locator('#metrics .metric b').first.inner_text()=='63.48');check(name+' no horizontal overflow',page.evaluate('document.documentElement.scrollWidth <= innerWidth'));page.screenshot(path=str(r/f'preview/{name}.png'),full_page=True)
+  # keyboard and slider dispatch
+  page.locator('#valve').focus();page.keyboard.press('ArrowRight');check(name+' keyboard slider',page.locator('#valve').input_value()=='5');check(name+' flow responds',float(page.locator('#metrics .metric b').first.inner_text())<63.48);page.locator('#reset').click();check(name+' reset',page.locator('#metrics .metric b').first.inner_text()=='63.48')
+  page.locator('#motion').click();check(name+' pause animation',page.locator('#diagram').evaluate("el=>el.classList.contains('paused')"));page.locator('#motion').click();page.locator('#predict').click();check(name+' prediction hides results',not page.locator('#results').is_visible());page.locator('#valve').focus();page.keyboard.press('End');page.locator('#direction').select_option('down');page.locator('#reveal').click();check(name+' prediction reveals feedback','Prediction matches' in page.locator('#predictionFeedback').inner_text());page.locator('#z').focus();page.keyboard.press('End');page.locator('#speed').focus();page.keyboard.press('Home');check(name+' no forward flow','No positive forward-flow' in page.locator('#warning').inner_text());check(name+' no animated flow',page.locator('#diagram .flow').count()==0);page.locator('#reset').click()
+  for i in range(7):
+   page.locator('#nav button').nth(i).click();check(name+f' chapter {i+1} quiz',page.locator('.quiz button').count()==3);page.locator('.quiz button').first.click();check(name+f' chapter {i+1} feedback',len(page.locator('.quiz .feedback').inner_text())>0);check(name+f' chapter {i+1} no overflow',page.evaluate('document.documentElement.scrollWidth <= innerWidth'))
+  page.locator('#numericAnswer').fill('47.28');page.get_by_role('button',name='Check prediction',exact=True).click();check(name+' numerical practice','Correct' in page.locator('.numeric .feedback').inner_text());page.get_by_role('button',name='Show solution').click();check(name+' worked solution','27.31' in page.locator('.numeric .feedback').inner_text());page.get_by_role('button',name='Load case in bench').click();check(name+' case loads',page.locator('#metrics .metric b').first.inner_text()=='47.28');check(name+' references',page.locator('.refs a').count()==13);check(name+' no JS errors',not errors);check(name+' range labels',page.evaluate('Array.from(document.querySelectorAll("input[type=range]")).every(x=>x.labels.length===1)'));page.close()
+ browser.close()
+report={'total':len(rows),'passed':sum(x['pass'] for x in rows),'failed':sum(not x['pass'] for x in rows),'rows':rows};(r/'validation/browser-results.json').write_text(json.dumps(report,indent=2));print(json.dumps({**report,'rows':[x for x in rows if not x['pass']]},indent=2));assert report['failed']==0
